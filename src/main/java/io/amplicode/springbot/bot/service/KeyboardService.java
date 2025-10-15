@@ -21,11 +21,16 @@ public class KeyboardService {
 		// First row
 		KeyboardRow row1 = new KeyboardRow();
 		row1.add(localizationService.getLocalizedMessage(chatId, "menu.about"));
+		row1.add(localizationService.getLocalizedMessage(chatId, "menu.fact"));
 		keyboard.add(row1);
-		// Third row
+		// Second row
 		KeyboardRow row2 = new KeyboardRow();
 		row2.add(localizationService.getLocalizedMessage(chatId, "menu.language"));
 		keyboard.add(row2);
+		KeyboardRow row3 = new KeyboardRow();
+		row3.add(localizationService.getLocalizedMessage(chatId, "menu.experts"));
+		row3.add(localizationService.getLocalizedMessage(chatId, "menu.ask"));
+		keyboard.add(row3);
 		// Keyboard settings
 		ReplyKeyboardMarkup keyboardMarkup = new ReplyKeyboardMarkup(keyboard);
 		keyboardMarkup.setResizeKeyboard(true);
