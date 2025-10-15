@@ -26,6 +26,17 @@ public class UserSession {
 	@Column("selected_exper_id")
 	private String selectedExperId;
 
+	@Column("is_promo_activated")
+	private Boolean isPromoActivated;
+
+	public Boolean getIsPromoActivated() {
+		return isPromoActivated;
+	}
+
+	public void setIsPromoActivated(Boolean isPromoActivated) {
+		this.isPromoActivated = isPromoActivated;
+	}
+
 	public UserState getUserState() {
 		return userState;
 	}

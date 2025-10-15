@@ -65,4 +65,16 @@ public class UserSessionService {
 	public UserState getUserState(Long chatId) {
 		return getOrCreateUserSession(chatId).getUserState();
 	}
+
+	public boolean isPromocodeActivated(Long chatId) {
+		UserSession userSession = getOrCreateUserSession(chatId);
+		return userSession.getIsPromoActivated() != null 
+				&& userSession.getIsPromoActivated();
+	}
+
+	public void setPromoActivated(Long chatId) {
+		UserSession userSession = getOrCreateUserSession(chatId);
+		userSession.setIsPromoActivated(true);
+		userSessionRepository.save(userSession);
+	}
 }

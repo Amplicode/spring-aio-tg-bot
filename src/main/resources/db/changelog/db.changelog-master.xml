@@ -7,4 +7,6 @@
     <include file="db/changelog/initial.xml"/>
     <include file="db/changelog/15-01-changelog.xml"/>
     <include file="db/changelog/15-02-add-states.xml"/>
+    <include file="db/changelog/15-02-add-promo-activated.xml"/>
+    <include file="db/changelog/15-02-add-promos-table.xml"/>
 </databaseChangeLog>

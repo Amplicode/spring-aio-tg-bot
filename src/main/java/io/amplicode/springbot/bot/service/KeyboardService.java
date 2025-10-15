@@ -26,6 +26,7 @@ public class KeyboardService {
 		// Second row
 		KeyboardRow row2 = new KeyboardRow();
 		row2.add(localizationService.getLocalizedMessage(chatId, "menu.language"));
+		row2.add(localizationService.getLocalizedMessage(chatId, "menu.luck"));
 		keyboard.add(row2);
 		KeyboardRow row3 = new KeyboardRow();
 		row3.add(localizationService.getLocalizedMessage(chatId, "menu.experts"));
