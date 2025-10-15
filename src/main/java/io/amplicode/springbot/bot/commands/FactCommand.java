@@ -1,7 +1,9 @@
 package io.amplicode.springbot.bot.commands;
 
 import io.amplicode.springbot.bot.events.MessageEvent;
+import io.amplicode.springbot.bot.service.AiService;
 import io.amplicode.springbot.bot.service.LocalizationService;
+import io.amplicode.springbot.bot.service.UserSessionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
@@ -13,12 +15,18 @@ import org.telegram.telegrambots.meta.api.objects.Update;
 public class FactCommand implements Command {
 	private final LocalizationService localizationService;
 	private final ApplicationEventPublisher eventPublisher;
+	private final AiService aiService;
+	private final UserSessionService userSessionService;
 
 	public FactCommand(LocalizationService localization,
-					   ApplicationEventPublisher eventPublisher
+					   ApplicationEventPublisher eventPublisher,
+					   AiService aiService,
+					   UserSessionService userSessionService
 	) {
 		this.localizationService = localization;
 		this.eventPublisher = eventPublisher;
+		this.aiService = aiService;
+		this.userSessionService = userSessionService;
 	}
 
 	@Override
@@ -34,7 +42,7 @@ public class FactCommand implements Command {
 	@Override
 	public void handle(Update update) {
 		Long chatId = update.getMessage().getChatId();
-		String fact = "Факт от LLM"; //TODO: заменить на факт от LLM
+		String fact = aiService.randomFact(userSessionService.getLocale(chatId));
 		SendMessage message = SendMessage.builder()
 				.chatId(chatId.toString())
 				.text(fact)

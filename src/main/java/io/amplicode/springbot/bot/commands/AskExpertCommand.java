@@ -2,23 +2,29 @@ package io.amplicode.springbot.bot.commands;
 
 import io.amplicode.springbot.bot.events.MessageEvent;
 import io.amplicode.springbot.bot.model.UserState;
+import io.amplicode.springbot.bot.service.AiService;
 import io.amplicode.springbot.bot.service.UserSessionService;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 
+import java.util.Locale;
+
 @Component
 public class AskExpertCommand implements Command {
 	private final UserSessionService userSessionService;
 	private final ApplicationEventPublisher eventPublisher;
+	private final AiService aiService;
 
 	public AskExpertCommand(
 			UserSessionService userSessionService,
-			ApplicationEventPublisher eventPublisher
+			ApplicationEventPublisher eventPublisher,
+			AiService aiService
 	) {
 		this.userSessionService = userSessionService;
 		this.eventPublisher = eventPublisher;
+		this.aiService = aiService;
 	}
 
 	@Override
@@ -35,14 +41,19 @@ public class AskExpertCommand implements Command {
 	@Override
 	public void handle(Update update) {
 		Long chatId = update.getMessage().getChatId();
-		//TODO: передать вопрос LLM и вернуть результат пользователю
 		String question = update.getMessage().getText();
 		String selectedExpertId = userSessionService.getSelectedExpertId(chatId);
+		Locale locale = userSessionService.getLocale(chatId);
+		String answerAsExpert = aiService.answerAsExpert(
+				selectedExpertId,
+				question,
+				locale
+		);
 		// Сбрасываем состояние пользователя
 		userSessionService.setUserState(chatId, UserState.IDLE);
 		SendMessage message = SendMessage.builder()
 				.chatId(chatId.toString())
-				.text("Что-то вроде ответа от AI") //TODO: заменить ответ
+				.text(answerAsExpert)
 				.build();
 		eventPublisher.publishEvent(new MessageEvent(this, message));
 	}
