@@ -5,9 +5,9 @@
 ## Видео-гайд
 
 Процесс создания бота полностью продемонстрирован в серии видео:
-1. [Продвинутый Telegram-бот на Java/Spring для Spring АйО. Часть 1: Архитектура и первая рабочая версия](https://youtu.be/T3ILSFDDxNM)
-2. Coming soon...
-3. Coming soon...
+1. [Продвинутый Telegram-бот на Java/Spring для Spring АйО. Часть 1: Архитектура и первая рабочая версия](https://youtu.be/T3ILSFDDxNM) ![part-1.png](img/part-1.png)
+2. Coming soon... ![part-2.png](img/part-2.png)
+3. Coming soon... ![part-3.png](img/part-3.png)
 
 ## Функции
 
