@@ -1,29 +1,31 @@
 services:
   postgres:
     image: postgres:17.0
-    restart: "no"
+    restart: always
+    ports:
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
       interval: 10s
       timeout: 5s
       start_period: 10s
       retries: 5
-    env_file: secret.env
-  spring-bot:
-    image: spring-bot:latest
+    env_file:
+      - secret.env
+  spring-aio-tg-bot:
+    image: spring-aio-tg-bot:latest
     build:
       context: .
       args:
         DOCKER_BUILDKIT: 1
-    restart: "no"
+    restart: always
+    environment:
+      POSTGRES_HOST: postgres
+    env_file:
+      - secret.env
     ports:
       - "8080:8080"
     depends_on:
       - postgres
-    env_file: secret.env
-    environment:
-      POSTGRES_HOST: postgres
-volumes:
-  postgres_data:  
