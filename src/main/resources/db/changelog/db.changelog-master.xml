@@ -4,9 +4,6 @@
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
-    <include file="db/changelog/initial.xml"/>
-    <include file="/db/changelog/15-01-add-selected-expert-id.xml"/>
-    <include file="db/changelog/15-02-add-states.xml"/>
-    <include file="db/changelog/15-02-add-promo-activated.xml"/>
-    <include file="db/changelog/15-02-add-promos-table.xml"/>
+    <include file="/db/changelog/2025-10/initial.xml"/>
+    <include file="db/changelog/2025-11/add-promocodes.xml"/>
 </databaseChangeLog>

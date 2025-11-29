@@ -4,13 +4,10 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
-@Table("promocode")
+@Table("promos")
 public class Promocode {
 
 	@Id
-	@Column("id")
-	private Long id;
-
 	@Column("code")
 	private String code;
 
@@ -32,12 +29,5 @@ public class Promocode {
 	public void setCode(String code) {
 		this.code = code;
 	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
+	
 }

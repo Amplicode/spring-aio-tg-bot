@@ -45,7 +45,7 @@ public class QuestionHandlerCommand implements Command {
 		Locale locale = userSessionService.getLocale(chatId);
 		String answer = aiService.answerQuestion(question, locale);
 		// Сбрасываем состояние пользователя
-		userSessionService.setUserState(chatId, UserState.IDLE);
+		userSessionService.setUserState(update, UserState.IDLE);
 		SendMessage message = SendMessage.builder()
 				.chatId(chatId.toString())
 				.text(answer)

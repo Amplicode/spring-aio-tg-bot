@@ -40,7 +40,7 @@ public class AskCommand implements Command {
 	public void handle(Update update) {
 		Long chatId = update.getMessage().getChatId();
 		// Устанавливаем состояние ожидания вопроса
-		userSessionService.setUserState(chatId, UserState.WAITING_FOR_QUESTION);
+		userSessionService.setUserState(update, UserState.WAITING_FOR_QUESTION);
 		// Отправляем сообщение о готовности ответить на вопрос
 		String prompt = localizationService.getLocalizedMessage(chatId, "ask.spring.ready");
 		SendMessage message = SendMessage.builder()

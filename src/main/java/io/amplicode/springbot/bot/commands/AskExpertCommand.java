@@ -50,7 +50,7 @@ public class AskExpertCommand implements Command {
 				locale
 		);
 		// Сбрасываем состояние пользователя
-		userSessionService.setUserState(chatId, UserState.IDLE);
+		userSessionService.setUserState(update, UserState.IDLE);
 		SendMessage message = SendMessage.builder()
 				.chatId(chatId.toString())
 				.text(answerAsExpert)

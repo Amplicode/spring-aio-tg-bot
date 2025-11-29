@@ -49,8 +49,8 @@ public class ExpertSelectCallbackCommand implements Command {
 		messageTrackerService.deleteLastMessage(chatId);
 		String callbackData = update.getCallbackQuery().getData();
 		String expertId = callbackData.substring(ExpertsCommand.EXPERT_PREFIX.length());
-		userSessionService.setSelectedExpertId(chatId, expertId);
-		userSessionService.setUserState(chatId, UserState.WAITING_FOR_EXPERT_QUESTION);
+		userSessionService.setSelectedExpertId(update, expertId);
+		userSessionService.setUserState(update, UserState.WAITING_FOR_EXPERT_QUESTION);
 		var expert = expertService.getExpertById(
 				expertId,
 				userSessionService.getLocale(chatId)

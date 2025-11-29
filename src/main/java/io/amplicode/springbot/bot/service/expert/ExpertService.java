@@ -18,7 +18,8 @@ public class ExpertService {
 			"fedor-sazonov",
 			"ilya-sazonov",
 			"rustam-kuramshin",
-			"alexandr-kuchuk"
+			"alexandr-kuchuk",
+			"evgenii-suleimanov"
 	);
 
 	private final Map<String, Expert> expertsByLocale = new ConcurrentHashMap<>();

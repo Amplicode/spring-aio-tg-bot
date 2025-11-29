@@ -39,7 +39,7 @@ public class AboutCommand implements Command {
 			long chatId = update.getMessage().getChatId();
 			String localizedMessage = localizationService.getLocalizedMessage(
 					chatId,
-					"system.about"
+					"system.about.text"
 			);
 			
 			SendMessage message = SendMessage // Create a message object

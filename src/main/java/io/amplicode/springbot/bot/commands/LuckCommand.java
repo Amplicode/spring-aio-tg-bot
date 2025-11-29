@@ -55,10 +55,10 @@ public class LuckCommand implements Command {
 			replyPromoAlreadyActivated(chatId);
 			return;
 		}
-		checkSubscription(chatId);
+		checkSubscription(chatId, update);
 	}
 
-	private void checkSubscription(Long chatId) {
+	private void checkSubscription(Long chatId, Update update) {
 		MemberEvent amplicodeMemberEvent = new MemberEvent(
 				this,
 				amplicodeChannel,
@@ -89,7 +89,7 @@ public class LuckCommand implements Command {
 					replyNotSubscribed(chatId);
 					return;
 				}
-				givePromocode(chatId);
+				givePromocode(chatId, update);
 			}
 			catch (InterruptedException | ExecutionException e) {
 				throw new RuntimeException(e);
@@ -97,17 +97,13 @@ public class LuckCommand implements Command {
 		});
 	}
 
-	private void givePromocode(Long chatId) {
+	private void givePromocode(Long chatId, Update update) {
 		String promocode = promoService.getAndActivatePromocode();
 		if (promocode == null) {
 			sendNoPromosMessage(chatId);
 			return;
 		}
-		userSessionService.setPromoActivated(chatId);
-		replySuccess(chatId, promocode);
-	}
-
-	private void replySuccess(Long chatId, String promocode) {
+		userSessionService.setPromoActivated(update, true);
 		String luckSuccessMsg = localizationService.getLocalizedMessage(
 				chatId,
 				"luck.success"

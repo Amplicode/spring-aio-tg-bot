@@ -4,7 +4,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
-@Table("user_session")
+import java.time.Instant;
+
+@Table("user_sessions")
 public class UserSession {
 
 	@Id
@@ -17,17 +19,61 @@ public class UserSession {
 	@Column("locale")
 	private String locale;
 
-	@Column("firts_name")
-	private String firtsName;
+	@Column("first_name")
+	private String firstName;
 
-	@Column("user_state")
+	@Column("last_name")
+	private String lastName;
+
+	@Column("username")
+	private String username;
+
+	@Column("last_activity")
+	private Instant lastActivity;
+
+	@Column("premium")
+	private Boolean premium;
+
+	@Column("state")
 	private UserState userState;
 
-	@Column("selected_exper_id")
-	private String selectedExperId;
+	@Column("selected_expert_id")
+	private String selectedExpertId;
 
-	@Column("is_promo_activated")
+	@Column("promo_activated")
 	private Boolean isPromoActivated;
+
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public Instant getLastActivity() {
+		return lastActivity;
+	}
+
+	public void setLastActivity(Instant lastActivity) {
+		this.lastActivity = lastActivity;
+	}
+
+	public Boolean getPremium() {
+		return premium;
+	}
+
+	public void setPremium(Boolean premium) {
+		this.premium = premium;
+	}
 
 	public Boolean getIsPromoActivated() {
 		return isPromoActivated;
@@ -45,20 +91,20 @@ public class UserSession {
 		this.userState = userState;
 	}
 
-	public String getSelectedExperId() {
-		return selectedExperId;
+	public String getSelectedExpertId() {
+		return selectedExpertId;
 	}
 
-	public void setSelectedExperId(String selectedExperId) {
-		this.selectedExperId = selectedExperId;
+	public void setSelectedExpertId(String selectedExpertId) {
+		this.selectedExpertId = selectedExpertId;
 	}
 
-	public String getFirtsName() {
-		return firtsName;
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public void setFirtsName(String firtsName) {
-		this.firtsName = firtsName;
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
 	}
 
 	public String getLocale() {

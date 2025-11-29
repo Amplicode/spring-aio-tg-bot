@@ -55,10 +55,10 @@ public class LanguageCallbackCommand implements Command {
 		String callbackData = update.getCallbackQuery().getData();
 		messageTrackerService.deleteLastMessage(chatId);
 		if (callbackData.equals(LanguageCommand.LANG_RU)) {
-			userSessionService.setLocale(chatId, "ru");
+			userSessionService.setLocale(chatId, Locale.of("ru"));
 			String switched = localizationService.getLocalizedMessage(
 					chatId,
-					"language.switched"
+					"language.changed"
 			);
 			SendMessage message = SendMessage.builder()
 					.chatId(chatId.toString())
@@ -68,10 +68,10 @@ public class LanguageCallbackCommand implements Command {
 			eventPublisher.publishEvent(new MessageEvent(this, message));
 		}
 		else if (callbackData.equals(LanguageCommand.LANG_EN)) {
-			userSessionService.setLocale(chatId, "en");
+			userSessionService.setLocale(chatId, Locale.of("en"));
 			String switched = localizationService.getLocalizedMessage(
 					chatId,
-					"language.switched"
+					"language.changed"
 			);
 			SendMessage message = SendMessage.builder()
 					.chatId(chatId.toString())

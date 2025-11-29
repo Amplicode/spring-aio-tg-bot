@@ -3,6 +3,7 @@ package io.amplicode.springbot.bot.commands;
 import io.amplicode.springbot.bot.events.MessageEvent;
 import io.amplicode.springbot.bot.service.KeyboardService;
 import io.amplicode.springbot.bot.service.LocalizationService;
+import io.amplicode.springbot.bot.service.UserSessionService;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
@@ -13,14 +14,17 @@ public class StartCommand implements Command {
 	private final ApplicationEventPublisher eventPublisher;
 	private final LocalizationService localizationService;
 	private final KeyboardService keyboardService;
+	private final UserSessionService userSessionService;
 
 	public StartCommand(ApplicationEventPublisher eventPublisher,
 						LocalizationService localizationService,
-						KeyboardService keyboardService
+						KeyboardService keyboardService,
+						UserSessionService userSessionService
 	) {
 		this.eventPublisher = eventPublisher;
 		this.localizationService = localizationService;
 		this.keyboardService = keyboardService;
+		this.userSessionService = userSessionService;
 	}
 
 	@Override
@@ -46,6 +50,7 @@ public class StartCommand implements Command {
 					"menu.welcome"
 			);
 			
+			userSessionService.getOrCreateSession(update);
 			SendMessage message = SendMessage // Create a message object
 					.builder()
 					.chatId(chatId)

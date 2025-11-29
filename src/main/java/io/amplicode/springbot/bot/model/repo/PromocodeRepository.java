@@ -7,6 +7,6 @@ import org.springframework.data.repository.ListCrudRepository;
 import java.util.Optional;
 
 public interface PromocodeRepository extends ListCrudRepository<Promocode, Long> {
-	@Query("SELECT * FROM promocode WHERE is_activated = false ORDER BY RANDOM() LIMIT 1 FOR UPDATE")
-	Optional<Promocode> findRandomUnsedPromo();
+	@Query("SELECT * FROM promos WHERE is_activated = false ORDER BY RANDOM() LIMIT 1 FOR UPDATE")
+	Optional<Promocode> findRandomUnusedPromo();
 }

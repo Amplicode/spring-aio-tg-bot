@@ -67,11 +67,11 @@ public class LanguageCommand implements Command {
 	private ReplyKeyboard languageInline(Long chatId) {
 		List<InlineKeyboardRow> rows = new ArrayList<>();
 		rows.add(new InlineKeyboardRow(InlineKeyboardButton.builder()
-				.text(localizationService.getLocalizedMessage(chatId, "language.ru"))
+				.text(localizationService.getLocalizedMessage(chatId, "language.russian"))
 				.callbackData(LANG_RU)
 				.build()));
 		rows.add(new InlineKeyboardRow(InlineKeyboardButton.builder()
-				.text(localizationService.getLocalizedMessage(chatId, "language.en"))
+				.text(localizationService.getLocalizedMessage(chatId, "language.english"))
 				.callbackData(LANG_EN)
 				.build()));
 		return InlineKeyboardMarkup

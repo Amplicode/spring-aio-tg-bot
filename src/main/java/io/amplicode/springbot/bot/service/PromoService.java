@@ -18,7 +18,7 @@ public class PromoService {
 
 	@Transactional
 	public String getAndActivatePromocode() {
-		Optional<Promocode> promo = promocodeRepository.findRandomUnsedPromo();
+		Optional<Promocode> promo = promocodeRepository.findRandomUnusedPromo();
 		
 		if (promo.isPresent()) {
 			Promocode promocode = promo.get();
